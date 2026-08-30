@@ -201,7 +201,7 @@ class Table:
         index: Optional[str] = None,
         limit: Optional[int] = None,
         projection: Optional[ProjectionExpression] = None,
-        select: Select = Select.all_attributes,
+        select: Optional[Select] = None,
         consistent_read: bool = False,
     ) -> AsyncIterator[Item]:
         """
@@ -238,7 +238,7 @@ class Table:
         index: Optional[str] = None,
         limit: Optional[int] = None,
         projection: Optional[ProjectionExpression] = None,
-        select: Select = Select.all_attributes,
+        select: Optional[Select] = None,
         consistent_read: bool = False,
     ) -> Page:
         """
@@ -641,7 +641,7 @@ class Client:
         index: Optional[str] = None,
         limit: Optional[int] = None,
         projection: Optional[ProjectionExpression] = None,
-        select: Select = Select.all_attributes,
+        select: Optional[Select] = None,
         consistent_read: bool = False,
     ) -> AsyncIterator[Item]:
         """
@@ -677,7 +677,7 @@ class Client:
         index: Optional[str] = None,
         limit: Optional[int] = None,
         projection: Optional[ProjectionExpression] = None,
-        select: Select = Select.all_attributes,
+        select: Optional[Select] = None,
         consistent_read: bool = False,
     ) -> Page:
         """
@@ -1114,7 +1114,7 @@ def _query_payload(
     scan_forward: bool,
     index: Optional[str],
     projection: Optional[ProjectionExpression],
-    select: Select = Select.all_attributes,
+    select: Optional[Select] = None,
     consistent_read: bool = False,
 ) -> Dict[str, Any]:
     if projection:
