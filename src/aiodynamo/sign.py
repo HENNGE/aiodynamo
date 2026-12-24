@@ -63,7 +63,11 @@ def signed_dynamo_request(
 ) -> Request:
     instant = Instant.now()
     endpoint = endpoint or make_default_endpoint(region)
-    host = endpoint.host
+    host = (
+        endpoint.host
+        if endpoint.is_default_port()
+        else f"{endpoint.host}:{endpoint.port}"
+    )
     amz_target = f"{API_VERSION}.{action}"
 
     canonical_uri = "/"

@@ -35,15 +35,17 @@ jobs:
         implementation: [
           {flavor: "dynalite", name: "dynalite"},
           {flavor: "other", name: "dynamodb-local"},
-          {flavor: "scylla", name: "scylla"}
+          {flavor: "scylla", name: "scylla"},
+          {flavor: "other", name: "extenddb"}
         ]
     runs-on: "ubuntu-latest"
     env:
       DYNAMODB_URL: http://localhost:8000
       DYNAMODB_FLAVOR: ${{ matrix.implementation.flavor }}
       DYNAMODB_NAME: ${{ matrix.implementation.name }}
-      AWS_ACCESS_KEY_ID: dummy
-      AWS_SECRET_ACCESS_KEY: dummy
+      # Required for extenddb
+      AWS_ACCESS_KEY_ID: AKIAIOSFODNN7EXAMPLE
+      AWS_SECRET_ACCESS_KEY: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
     steps:
       - uses: actions/checkout@v3
       - run: docker compose -f .github/docker-compose/docker-compose.${{ matrix.implementation.name }}.yml up -d
