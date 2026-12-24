@@ -1,0 +1,8 @@
+version: "3.9"
+services:
+  extenddb:
+    image: "extenddb/extenddb-dev:1.3.0"
+    environment:
+      EXTENDDB__STORAGE__SQLITE__PATH: ":memory:"
+    ports:
+      - "8000:18080"
